@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Verse</title>
+        <!-- tailwindcss css1 -->
+        <link href="/css/output.css" rel="stylesheet" type="text/css" />
+        <!-- Fontawesome cdnjs css1-->
+         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    </head>
+    <body>
+
+        <!-- Start Header Section -->
+        <header class="sticky top-0 z-50 bg-white/80 border-b border-stone-200" >
+            <div class="max-w-5xl h-16 mx-auto" >
+                <div class="flex justify-between items-center py-4" >
+                    <a href="/" class="text-xl text-stone-900 font-bold tracking-tight">
+                        Verse <span class="text-indigo-600" >.</span>
+                    </a>
+                    <div class="flex justify-between items-center gap-x-3" >
+                        <!-- <a class="bg-indigo-500 rounded-lg text-sm text-white font-medium tracking-tight px-4 py-1.5" >Login</a> -->
+
+                        <div class="relative left-0 top-0" >
+                            <button onclick="document.getElementById('profileMenu').classList.toggle('hidden')" class=" w-8 h-8 rounded-full bg-stone-200 ring-2 ring-stone-200 cursor-pointer hover:ring-blue-500 overflow-hidden transition" >
+                                <!-- a tag for profile route ( later ) -->
+                                <a class="" >
+                                    <img src="https://api.dicebear.com/11.x/lorelei/svg?seed=user" alt="user-profile" class="w-full h-full object-cover" />
+                                </a>
+                            </button>
+                            <div id="profileMenu" class="hidden absolute left-0 mt-1.5 w-36 bg-white border border-stone-200 rounded-xl shadow-sm py-1 z-10">
+                                <a
+                                href="/"
+                                class="flex items-center gap-2 px-3.5 py-2 text-sm text-stone-700 hover:bg-stone-50 transition-colors"
+                                >
+                                View Profile
+                                </a>
+                                <form action="/logout?_method=DELETE" method="POST">
+                                    <button
+                                        type="submit"
+                                        class="w-full text-left flex items-center gap-2 px-3.5 py-2 text-sm text-rose-600 cursor-pointer hover:bg-rose-50 transition-colors"
+                                    >
+                                    Logout
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        <a href="/blogs" class="bg-indigo-400 hover:bg-indigo-600 rounded-lg text-sm text-white font-medium tracking-tight px-4 py-1.5" >Create</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="border-b border-stone-200 " >
+            <div class="max-w-5xl mx-auto px-4 py-1" >
+                <a href="/" class="text-xs font-medium hover:text-blue-600 transition mx-2" >Feed</a>
+                <a href="/" class="text-xs font-medium hover:text-blue-600 transition mx-2" >Follwoing</a>
+            </div>
+        </div>
+        <!-- End Header Section -->

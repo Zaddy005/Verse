@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Verse Login</title>
+        <!-- tailwindcss css file 1 -->
+        <link href="/css/output.css" rel="stylesheet" type="text/css" />
+    </head>
+    <body class="min-h-screen flex flex-col justify-center items-center bg-stone-50 text-stone-900 px-4 py-2" >
+        <div class="py-10" >
+            <div class="max-w-md w-full bg-white border border-stone-200 rounded-2xl p-6 shadow-xs" >
+                <div class="my-4" >
+                    <h1 class="text-2xl text-stone-900 tracking-tight font-bold" >Welcome back</h1>
+                    <p class="text-sm text-stone-600 font-medium mt-2" >Sign in to read, post, and follow people on Verse.</p>
+                </div>
+
+                <div id="alertBox" class="my-2.5" >
+                    <% if(success && success.length >= 1){ %>
+                        <div class="bg-green-200 rounded-lg flex justify-between items-center px-2.5 py-1.5" >
+                            <p class="font-normal text-md text-stone-900" >Success : <%= success[0] %></p>
+                            <a class="font-medium text-lg cursor-pointer hover:text-red-600" onclick="document.getElementById('alertBox').innerHTML=''" >x</a>
+                        </div>
+                    <% } %>
+                    <% if(error && error.length >= 1){ %>
+                        <div class="bg-red-200 rounded-lg flex justify-between items-center px-2.5 py-1.5" >
+                            <p class="font-normal text-md text-stone-900" >Error : <%= error[0] %></p>
+                            <a class="font-medium text-lg cursor-pointer hover:text-red-600" onclick="document.getElementById('alertBox').innerHTML=''" >x</a>
+                        </div>
+                    <% } %>
+                   
+                </div>
+
+                <form action="/login" method="POST" >
+                    <div class="my-2" >
+                        <label for="username" class="block text-xs font-medium text-stone-700 mb-1.5">Username</label>
+                        <input 
+                        type="text" 
+                        id="username" 
+                        class="w-full text-sm rounded-xl bg-stone-50 text-stone-900 border border-stone-200 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition px-3.5 py-2.5 "
+                        name="username"
+                        required 
+                        placeholder="Enter Username"/>
+                    </div>
+                    <div class="my-2" >
+                        <label for="password" class="block text-xs font-medium text-stone-700 mb-1.5">Password</label>
+                        <input 
+                        type="password" 
+                        id="password" 
+                        class="w-full text-sm rounded-xl bg-stone-50 text-stone-900 border border-stone-200 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition px-3.5 py-2.5 "
+                        name="password"
+                        required 
+                        placeholder="Enter password"/>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 rounded-lg text-white text-sm font-medium hover:bg-indigo-700 transition-colors cursor-pointer px-4 py-2.5 my-4" >Login</button>
+                </form>
+                <div class="w-full border-t border-stone-200 text-center text-sm text-stone-600 pt-4" >
+                    Create account?
+                    <a href="/register" class="font-medium text-indigo-600 hover:text-indigo-700">
+                    Register 
+                    </a>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

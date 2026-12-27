@@ -1,0 +1,69 @@
+<%- include("./partials/header.ejs")  %>
+
+    <div class="max-w-5xl mx-auto my-6 px-4 py-2.5">
+        <!-- 1. Add 'relative' to the card wrapper -->
+        <div class="relative border border-stone-50 rounded-lg shadow px-6 py-4 hover:bg-stone-50 transition">
+            
+            <!-- card head -->
+            <div class="w-full flex justify-between items-center my-2">
+                <div class="flex items-center gap-2">
+                    <!-- 2. Add 'relative z-10' to interactive elements inside the card -->
+                    <div class="relative z-10 w-10 h-10 bg-stone-200 rounded-full overflow-hidden shrink-0">
+                    <a href="/profile">
+                        <img
+                        src="https://api.dicebear.com/11.x/lorelei/svg?seed=user"
+                        alt="user-profile"
+                        class="w-full h-full object-cover"
+                        />
+                    </a>
+                    </div>
+                    <div class="relative z-10">
+                    <a href="/profile" class="block text-stone-600 text-sm font-bold hover:text-blue-500">
+                        Zaddy <!-- User Name -->
+                    </a>
+                    <span class="text-xs text-stone-400 font-medium">3 hours ago</span>
+                </div>
+            </div>
+
+            <!-- 2. Add 'relative z-10' to the dropdown menu container -->
+            <div class="relative z-10">
+                <button
+                onclick="this.nextElementSibling.classList.toggle('hidden')"
+                class="w-8 h-8 rounded-full cursor-pointer hover:bg-stone-300"
+                >
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+                </button>
+                <div class="hidden w-24 absolute overflow-hidden z-50 top-8 right-0 bg-white shadow border border-stone-200 rounded-lg py-2">
+                <a href="/edit" class="w-full block text-xs font-medium tracking-tight hover:bg-stone-100 px-4 py-1">Edit</a>
+                <a href="/delete" class="w-full block text-xs font-medium tracking-tight hover:bg-stone-100 px-4 py-1">Delete</a>
+                </div>
+            </div>
+            </div>
+
+            <!-- card body -->
+            <div class="text-stone-600 tracking-tight my-4">
+            <h1 class="text-lg text-stone-900 font-bold">
+                <!-- 3. Put your post link here with 'after:absolute after:inset-0' -->
+                <a href="/post/1" class="after:absolute after:inset-0">
+                This is post one
+                </a>
+            </h1>
+            <p>
+                Lorem Ipsum is simply dummy text of the printing and typesetting industry...
+            </p>
+            </div>
+
+            <!-- card footer -->
+            <!-- 2. Add 'relative z-10' to footer links so Like/Comment/Share still work -->
+            <div class="relative z-10 border-t border-stone-200 my-4 pt-4 flex gap-4">
+            <a href="/like" class="hover:text-indigo-600"><i class="fa-regular fa-heart"></i></a>
+            <a href="/comment" class="hover:text-indigo-600"><i class="fa-regular fa-comment"></i></a>
+            <a href="/share" class="hover:text-indigo-600"><i class="fa-solid fa-share"></i></a>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="feed.js" ></script>
+    </body>
+</html>
