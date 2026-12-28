@@ -8,13 +8,14 @@ import methodOverride from "method-override";
 
 
 import {connectDB} from "./config/db.js";
+import { getFeed } from "./controllers/blogController.js";
 
 // Middlewares
 import { checkAuth } from "./middlewares/authMiddleware.js";
 
 // Routes
 import authRoutes from "./routes/authRoutes.js";
-import blogRoutes from "./routes/bothRoutes.js";
+import blogRoutes from "./routes/blogRoutes.js";
 
 dotenv.config();
 
@@ -23,6 +24,14 @@ connectDB();
 
 const app = express();
 const PORT = process.env.PORT
+
+app.locals.formatDate = (date) =>
+    new Date(date).toLocaleString("en-GB", {
+        timeZone: "Asia/Yangon",
+        dateStyle: "medium",
+        timeStyle: "short",
+        hour12:true
+    });
 
 // Middlewares
 app.set("view engine","ejs"); // for ejs
@@ -52,9 +61,7 @@ app.use((req,res,next)=>{
 })
 
 // Routes
-app.get("/",checkAuth,(req,res)=>{
-    res.render("index")
-});
+app.get("/",checkAuth,getFeed);
 app.use("/",authRoutes);
 app.use("/blogs",blogRoutes);
 

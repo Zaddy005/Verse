@@ -69,7 +69,7 @@ export const postLogin = async(req,res)=>{
 
     // session 
     req.session.regenerate((err)=>{
-        if(err) throw new Error(err.message);
+        if(err) console.log(err);
         req.session.user = {
             id: user._id,
             name:user.name,
@@ -77,7 +77,10 @@ export const postLogin = async(req,res)=>{
         }
 
         req.flash("success","Login Successfully");
-        res.redirect("/");
+        req.session.save((err)=>{
+            if (err) return next(err);
+            res.redirect("/");
+        });
     });
 }
 

@@ -24,7 +24,7 @@
                     <a href="/profile" class="block text-stone-600 text-sm font-bold hover:text-blue-500">
                         <%= blog.author.username %> <!-- User Name -->
                     </a>
-                    <span class="text-xs text-stone-400 font-medium"><%= blog.createdAt %></span>
+                    <span class="text-xs text-stone-400 font-medium"><%= formatDate(blog.createdAt) %></span>
                 </div>
             </div>
 

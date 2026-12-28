@@ -11,7 +11,7 @@
 
         <!-- Start Header Section -->
         <header class="sticky top-0 z-50 bg-white/80 border-b border-stone-200" >
-            <div class="max-w-5xl h-16 mx-auto" >
+            <div class="max-w-5xl h-16 mx-auto px-6" >
                 <div class="flex justify-between items-center py-4" >
                     <a href="/" class="text-xl text-stone-900 font-bold tracking-tight">
                         Verse <span class="text-indigo-600" >.</span>
@@ -43,15 +43,20 @@
                                 </form>
                             </div>
                         </div>
+                        <div>
+                            <span class="text-sm text-stone-900 taracking-tight font-medium" ><%= user.name %></span>
+                        </div>
                         <a href="/blogs" class="bg-indigo-400 hover:bg-indigo-600 rounded-lg text-sm text-white font-medium tracking-tight px-4 py-1.5" >Create</a>
                     </div>
                 </div>
             </div>
-        </header>
-        <div class="border-b border-stone-200 " >
-            <div class="max-w-5xl mx-auto px-4 py-1" >
-                <a href="/" class="text-xs font-medium hover:text-blue-600 transition mx-2" >Feed</a>
-                <a href="/" class="text-xs font-medium hover:text-blue-600 transition mx-2" >Follwoing</a>
+
+            <div class="bg-white/80 py-2" >
+                <div class="max-w-5xl mx-auto px-4 " >
+                    <a href="/" class="text-xs font-medium hover:text-blue-600 transition mx-2" >Feed</a>
+                    <a href="/" class="text-xs font-medium hover:text-blue-600 transition mx-2" >Follwoing</a>
+                </div>
             </div>
-        </div>
+
+        </header>
         <!-- End Header Section -->
