@@ -1,6 +1,8 @@
 # Verse
 
-A simple blog website built for fun and learning, with Express, EJS and MongoDB.
+A social blogging app where people write posts and follow each other. It started as a simple blog for fun and grew into a small social media project. Built with Express, EJS and MongoDB.
+
+Some social features are still in progress (see below).
 
 ## Features
 
@@ -48,8 +50,9 @@ You need Node.js 20.19 or newer, and a MongoDB database (local or MongoDB Atlas)
 
    ```env
    PORT=3000
-   SESSION_SECRET=replace_with_a_long_random_string
-   MONGO_URI=mongodb://127.0.0.1:27017/verse
+   SESSION_SECRET=change-this-to-a-long-random-string
+   PASSWORD=change-this-to-a-mongodb-password
+   MONGO_URI=change-this-to-mongodb-uri
    ```
 
    For MongoDB Atlas, use your connection string as `MONGO_URI`. If it contains `<db_password>`, also add `PASSWORD=your_database_password`.
